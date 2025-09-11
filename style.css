@@ -1,0 +1,284 @@
+:root {
+    --primary-color: #0071e3;
+    --background-color: #f4f4f8;
+    --card-background: #ffffff;
+    --text-color: #1d1d1f;
+    --subtle-text: #6e6e73;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* --- Vibrant Color Palette for borders --- */
+    --color-1: #ff6b6b;
+    --color-2: #feca57;
+    --color-3: #48dbfb;
+    --color-4: #1dd1a1;
+    --color-5: #ff9ff3;
+    --color-6: #54a0ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo i {
+    margin-right: 8px;
+    font-size: 26px;
+}
+
+.header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.header p {
+    font-size: 18px;
+    color: var(--subtle-text);
+}
+
+.controls-container {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Updated to include the sort select */
+#searchInput, #sortSelect {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Updated to include the sort select */
+#searchInput:focus, #sortSelect:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+}
+
+#searchInput {
+    flex-grow: 1;
+}
+
+#phoneGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 35px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.phone-box {
+    background-color: var(--card-background);
+    border: 3px solid transparent;
+    border-radius: 24px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 8px 16px var(--shadow-color);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.phone-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.phone-box:nth-child(6n+1) { border-color: var(--color-1); }
+.phone-box:nth-child(6n+2) { border-color: var(--color-2); }
+.phone-box:nth-child(6n+3) { border-color: var(--color-3); }
+.phone-box:nth-child(6n+4) { border-color: var(--color-4); }
+.phone-box:nth-child(6n+5) { border-color: var(--color-5); }
+.phone-box:nth-child(6n+6) { border-color: var(--color-6); }
+
+.phone-box:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px var(--shadow-color);
+}
+
+.phone-box img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.phone-box p {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.phone-year {
+    font-size: 14px;
+    color: var(--subtle-text);
+    margin-top: 5px;
+}
+
+.modal {
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.4s;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    border-top: 8px solid var(--primary-color);
+    max-width: 550px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(60px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+    transform: scale(1.1);
+}
+
+#modalImage {
+    max-width: 80%;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+#modalName {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.modal-year {
+    font-size: 18px;
+    color: var(--subtle-text);
+    margin-bottom: 25px;
+}
+
+#capacityButtons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.capacity-btn {
+    background: #eef0f2;
+    color: var(--text-color);
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.capacity-btn:hover {
+    background: #d1d5db;
+}
+
+.capacity-btn.active {
+    border-color: var(--primary-color);
+    background: #e0f2fe;
+    color: var(--primary-color);
+}
+
+#priceDisplay {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 25px;
+    min-height: 36px;
+}
+
+.price-note {
+    font-size: 13px;
+    color: var(--subtle-text);
+    margin-top: 35px;
+}
